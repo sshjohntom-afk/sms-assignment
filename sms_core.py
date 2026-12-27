@@ -50,12 +50,14 @@ def evaluate(jobs, sequence):
 
 
 def main():
-    jobs = load_jobs("data/jobs.csv")
     sequence = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  # Example sequence
-    evaluation_results = evaluate(jobs, sequence)
-    print("Evaluation Results:")
-    for metric, value in evaluation_results.items():
-        print(f"{metric}: {value}")
+    print("순서:", sequence)
+    for path in ["data/jobs_tight.csv", "data/jobs_loose.csv"]:
+        jobs = load_jobs(path)
+        evaluation_results = evaluate(jobs, sequence)
+        print(f"\n[{path}]")
+        for metric, value in evaluation_results.items():
+            print(f"{metric}: {value:.2f}")
 
 
 if __name__ == "__main__":

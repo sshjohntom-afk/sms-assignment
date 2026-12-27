@@ -25,8 +25,8 @@ def make_release_times(rng, n, dist):
         raise ValueError(f"모르는 분포: {dist}")
 
 
-def make_due_dates(rng, r, p):
-    return r + p + rng.integers(0, 10, size=len(r))
+def make_due_dates(rng, r, p, max_slack):
+    return r + p + rng.integers(0, max_slack, size=len(r))
 
 
 def make_weights(rng, n):
@@ -49,15 +49,18 @@ def main():
 
     r = make_release_times(rng, n, dist)
     p = make_processing_times(rng, n, dist)
-    d = make_due_dates(rng, r, p)
+    d_tight = make_due_dates(rng, r, p, 10)
     w = make_weights(rng, n)
+    d_loose = make_due_dates(rng, r, p, 40)
 
     print("출제시간:", r)
     print("소요시간:", p)
-    print("제출기한:", d)
+    print("제출기한 (여유 0~9):", d_tight)
+    print("제출기한 (여유 0~39):", d_loose)
     print("반영비율:", w, "합:", w.sum())
 
-    save_jobs(r, p, d, w, "data/jobs.csv")
+    save_jobs(r, p, d_tight, w, "data/jobs_tight.csv")
+    save_jobs(r, p, d_loose, w, "data/jobs_loose.csv")
 
 
 if __name__ == "__main__":
