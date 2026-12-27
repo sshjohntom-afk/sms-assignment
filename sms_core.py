@@ -2,19 +2,60 @@ import pandas as pd
 
 
 def load_jobs(path):
-    pass
+    df = pd.read_csv(path, index_col=0).T
+    jobs = []
+    for _, row in df.iterrows():
+        job = {
+            "release_time": row["출제시간"],
+            "processing_time": row["소요시간"],
+            "due_date": row["제출기한"],
+            "weight": row["성적 반영비율"]
+        }
+        jobs.append(job)
+    return jobs
 
 
 def build_schedule(jobs, sequence):
-    pass
+    schedule = []
+    current_time = 0
+    for job_index in sequence:
+        job = jobs[job_index - 1]  # Assuming sequence is 1-based index
+        start_time = max(current_time, job["release_time"])
+        finish_time = start_time + job["processing_time"]
+        schedule.append({
+            "job_index": job_index,
+            "release_time": job["release_time"],
+            "start_time": start_time,
+            "finish_time": finish_time,
+            "due_date": job["due_date"],
+            "weight": job["weight"]
+        })
+        current_time = finish_time
+    return schedule
 
 
 def evaluate(jobs, sequence):
-    pass
+    schedule = build_schedule(jobs, sequence)
+    total_flowtime = sum(job["finish_time"] - job["release_time"] for job in schedule)
+    makespan = schedule[-1]["finish_time"] if schedule else 0
+    total_tardiness = sum(max(0, job["finish_time"] - job["due_date"]) for job in schedule)
+    total_weighted_tardiness = sum(job["weight"] * max(0, job["finish_time"] - job["due_date"]) for job in schedule)
+
+    return {
+        "Total Flowtime": total_flowtime,
+        "Makespan": makespan,
+        "Total Tardiness": total_tardiness,
+        "Total Weighted Tardiness": total_weighted_tardiness
+    }
 
 
 def main():
-    pass
+    jobs = load_jobs("data/jobs.csv")
+    sequence = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]  # Example sequence
+    evaluation_results = evaluate(jobs, sequence)
+    print("Evaluation Results:")
+    for metric, value in evaluation_results.items():
+        print(f"{metric}: {value}")
 
 
 if __name__ == "__main__":
