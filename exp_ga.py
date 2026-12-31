@@ -16,6 +16,13 @@ LOG_PATH = Path("results/ga_logs.csv")
 METRICS = ["Total Flowtime", "Makespan", "Total Tardiness", "Total Weighted Tardiness"]
 CONDITIONS = {
     "baseline": dict(PARAMS),
+    "swap": dict(PARAMS, MUT_METHOD="swap"),
+    "insertion": dict(PARAMS, MUT_METHOD="insertion"),
+    "insertion_seq": dict(PARAMS, MUT_METHOD="insertion", DUP_KEY="sequence"),
+    "inversion_seq": dict(PARAMS, DUP_KEY="sequence"),
+    "seq_mut03": dict(PARAMS, MUT_METHOD="insertion", DUP_KEY="sequence", MUT_RATE=0.3),
+    "seq_mut06": dict(PARAMS, MUT_METHOD="insertion", DUP_KEY="sequence", MUT_RATE=0.6),
+    "seq_mut10": dict(PARAMS, MUT_METHOD="insertion", DUP_KEY="sequence", MUT_RATE=1.0),
 }
 
 

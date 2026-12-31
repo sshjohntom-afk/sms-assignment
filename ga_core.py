@@ -58,9 +58,17 @@ def crossover(rng, mom, dad):
     return child
 
 
-def mutate(rng, sequence):
+def mutate(rng, sequence, method):
     a, b = sorted(rng.sample(range(len(sequence)), 2))
-    sequence[a:b+1] = sequence[a:b+1][::-1]
+    if method == "inversion":
+        sequence[a:b+1] = sequence[a:b+1][::-1]
+    elif method == "swap":
+        sequence[a], sequence[b] = sequence[b], sequence[a]
+    elif method == "insertion":
+        if rng.random() < 0.5:
+            a, b = b, a
+        job = sequence.pop(b)
+        sequence.insert(a, job)
     return sequence
 
 
@@ -69,7 +77,10 @@ def replace(population, offsprings, params):
 
     unique, dups, seen = [], [], set()
     for sequence, cost in merged:
-        key = round(cost, 6)
+        if params.get("DUP_KEY", "cost") == "sequence":
+            key = tuple(sequence)
+        else:
+            key = round(cost, 6)
         if key in seen:
             dups.append((sequence, cost))
         else:
@@ -92,7 +103,7 @@ def run_ga(jobs, metric, params, seed):
             dad = select_parent(rng, population, params)
             child = crossover(rng, mom, dad)
             if rng.random() < params["MUT_RATE"]:
-                child = mutate(rng, child)
+                child = mutate(rng, child, params.get("MUT_METHOD", "inversion"))
             offsprings.append((child, get_cost(jobs, child, metric)))
 
         population = replace(population, offsprings, params)
