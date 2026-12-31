@@ -2,14 +2,22 @@ import pandas as pd
 
 
 def load_jobs(path):
-    df = pd.read_csv(path, index_col=0).T
+    df = pd.read_csv(path, index_col=0)
+    if "출제시간" in df.index:
+        df = df.T
+        df = df.rename(columns={
+            "출제시간": "release_time",
+            "소요시간": "processing_time",
+            "제출기한": "due_date",
+            "성적 반영비율": "weight"
+        })
     jobs = []
     for _, row in df.iterrows():
         job = {
-            "release_time": row["출제시간"],
-            "processing_time": row["소요시간"],
-            "due_date": row["제출기한"],
-            "weight": row["성적 반영비율"]
+            "release_time": row["release_time"],
+            "processing_time": row["processing_time"],
+            "due_date": row["due_date"],
+            "weight": row["weight"]
         }
         jobs.append(job)
     return jobs

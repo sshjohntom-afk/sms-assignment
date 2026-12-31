@@ -1,0 +1,5 @@
+data,file_id,n,metric,best_value,best_sequence,best_count,seconds,machine,python,run_at
+jobs_10_seed20.csv,b5d7852a,10,Total Flowtime,177.0,2-8-3-5-9-1-10-6-7-4,16,21.877,Darwin arm64,3.12.16,2026-12-30 18:41
+jobs_10_seed20.csv,b5d7852a,10,Makespan,46.0,1-2-3-4-5-6-7-8-9-10,3628800,21.877,Darwin arm64,3.12.16,2026-12-30 18:41
+jobs_10_seed20.csv,b5d7852a,10,Total Tardiness,84.0,3-8-1-9-2-5-10-6-7-4,4,21.877,Darwin arm64,3.12.16,2026-12-30 18:41
+jobs_10_seed20.csv,b5d7852a,10,Total Weighted Tardiness,281.0,3-8-10-9-2-5-6-1-4-7,2,21.877,Darwin arm64,3.12.16,2026-12-30 18:41
