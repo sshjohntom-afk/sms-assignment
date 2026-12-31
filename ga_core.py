@@ -11,6 +11,8 @@ PARAMS = {
     "GENERATIONS": 100,
 }
 
+FINAL_PARAMS = dict(PARAMS, MUT_METHOD="insertion", DUP_KEY="sequence", MUT_RATE=1.0)
+
 
 def get_cost(jobs, sequence, metric):
     score = evaluate(jobs, sequence)
@@ -117,7 +119,7 @@ def main():
     for path in ["data/jobs_10_seed20.csv"]:
         jobs = load_jobs(path)
         for metric in ["Total Flowtime", "Makespan", "Total Tardiness", "Total Weighted Tardiness"]:
-            best_sequence, best_cost, log = run_ga(jobs, metric, PARAMS, seed=42)
+            best_sequence, best_cost, log = run_ga(jobs, metric, FINAL_PARAMS, seed=42)
             print(f"\n[{path}] - {metric}")
             print(f"Best Sequence: {best_sequence}")
             print(f"Best Cost: {best_cost:.2f}")

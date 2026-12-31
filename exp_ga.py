@@ -81,7 +81,10 @@ def main():
     parser.add_argument("path", type=Path)
     parser.add_argument("--condition", default="baseline", choices=CONDITIONS)
     parser.add_argument("--seeds", type=int, default=30)
+    parser.add_argument("--start", type=int, default=0)
+    parser.add_argument("--no-log", action="store_true")
     args = parser.parse_args()
+    seeds = range(args.start, args.start + args.seeds)
 
     jobs = load_jobs(args.path)
     file_id = hashlib.md5(args.path.read_bytes()).hexdigest()[:8]
@@ -96,19 +99,20 @@ def main():
     done = set(zip(old["metric"], old["seed"]))
 
     for metric in METRICS:
-        for seed in range(args.seeds):
+        for seed in seeds:
             if (metric, seed) in done:
                 continue
             key = {"data": args.path.name, "file_id": file_id, "condition": args.condition,
                    "metric": metric, "seed": seed}
             result, log = run_one(jobs, metric, params, seed, optimal[metric])
-            append([{**key, "generation": g, "cost": float(c)} for g, c in log], LOG_PATH)
+            if not args.no_log:
+                append([{**key, "generation": g, "cost": float(c)} for g, c in log], LOG_PATH)
             append([{**key, **result, "params": params_text}], RUN_PATH)
 
     runs = load_runs()
     runs = runs[(runs["file_id"] == file_id) & (runs["condition"] == args.condition)
-                & (runs["seed"] < args.seeds)]
-    print(f"\n[{args.path.name}] 조건: {args.condition}, seed {args.seeds}개")
+                & (runs["seed"].isin(seeds))]
+    print(f"\n[{args.path.name}] 조건: {args.condition}, seed {seeds[0]}~{seeds[-1]} ({len(seeds)}개)")
     print_summary(runs)
 
 

@@ -3,3 +3,11 @@ jobs_10_seed20.csv,b5d7852a,10,Total Flowtime,177.0,2-8-3-5-9-1-10-6-7-4,16,21.8
 jobs_10_seed20.csv,b5d7852a,10,Makespan,46.0,1-2-3-4-5-6-7-8-9-10,3628800,21.877,Darwin arm64,3.12.16,2026-12-30 18:41
 jobs_10_seed20.csv,b5d7852a,10,Total Tardiness,84.0,3-8-1-9-2-5-10-6-7-4,4,21.877,Darwin arm64,3.12.16,2026-12-30 18:41
 jobs_10_seed20.csv,b5d7852a,10,Total Weighted Tardiness,281.0,3-8-10-9-2-5-6-1-4-7,2,21.877,Darwin arm64,3.12.16,2026-12-30 18:41
+jobs_tight.csv,d7e39789,10,Total Flowtime,263.0,1-7-8-10-3-4-5-6-9-2,72,18.801,Darwin arm64,3.12.16,2026-12-31 14:08
+jobs_tight.csv,d7e39789,10,Makespan,63.0,1-4-2-3-5-6-7-8-9-10,604800,18.801,Darwin arm64,3.12.16,2026-12-31 14:08
+jobs_tight.csv,d7e39789,10,Total Tardiness,155.0,7-1-10-8-3-4-5-6-9-2,48,18.801,Darwin arm64,3.12.16,2026-12-31 14:08
+jobs_tight.csv,d7e39789,10,Total Weighted Tardiness,7.916666666666668,7-10-8-5-1-4-9-2-3-6,1,18.801,Darwin arm64,3.12.16,2026-12-31 14:08
+jobs_loose.csv,d872e42a,10,Total Flowtime,263.0,1-7-8-10-3-4-5-6-9-2,72,19.182,Darwin arm64,3.12.16,2026-12-31 14:08
+jobs_loose.csv,d872e42a,10,Makespan,63.0,1-4-2-3-5-6-7-8-9-10,604800,19.182,Darwin arm64,3.12.16,2026-12-31 14:08
+jobs_loose.csv,d872e42a,10,Total Tardiness,22.0,1-5-7-4-10-9-8-3-6-2,1,19.182,Darwin arm64,3.12.16,2026-12-31 14:08
+jobs_loose.csv,d872e42a,10,Total Weighted Tardiness,0.6041666666666666,1-5-7-4-10-9-8-2-3-6,1,19.182,Darwin arm64,3.12.16,2026-12-31 14:08
